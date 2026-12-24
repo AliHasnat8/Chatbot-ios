@@ -1,0 +1,582 @@
+/*
+  Localizable.strings (English)
+  Lumi
+
+  Every string the app shows, read with Localize-Swift: "key".localized().
+  To add a language: copy this file to <code>.lproj/Localizable.strings,
+  translate the values (keep the keys and the %@ / %d placeholders), and add
+  the code to the project's localizations. The language picker finds it.
+*/
+
+/* MARK: - Lumi */
+"lumi.name" = "Nexa";
+
+/* MARK: - Common */
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.continue" = "Continue";
+"common.save" = "Save";
+"common.delete" = "Delete";
+"common.edit" = "Edit";
+"common.share" = "Share";
+"common.copy" = "Copy";
+"common.copied" = "Copied";
+"common.retry" = "Try again";
+"common.skip" = "Skip";
+"common.back" = "Back";
+"common.close" = "Close";
+"common.clear" = "Clear";
+"common.error" = "Something went wrong";
+
+/* MARK: - Onboarding */
+"onboarding.1.title" = "Meet Nexa";
+"onboarding.1.subtitle" = "Your friendly personal assistant. Ask, plan, write and learn, all in one place.";
+"onboarding.1.speech" = "Hi! I'm Nexa 👋";
+"onboarding.2.title" = "Ask me anything";
+"onboarding.2.subtitle" = "Clear answers, fresh ideas and help with writing, in seconds.";
+"onboarding.2.demo.user" = "Plan a relaxing weekend for me 🌿";
+"onboarding.2.demo.reply" = "Here's your weekend:";
+"onboarding.2.demo.line1" = "Saturday: brunch and a park walk";
+"onboarding.2.demo.line2" = "Sunday: yoga and a good book";
+"onboarding.2.demo.line3" = "An early night to recharge";
+"onboarding.3.title" = "Turn goals into plans";
+"onboarding.3.subtitle" = "Set a goal, tick off the steps, and let Nexa map out the way.";
+"onboarding.3.demo.goal" = "Run my first 5K";
+"onboarding.3.demo.step1" = "Run 2 km, three times a week";
+"onboarding.3.demo.step2" = "Add 500 m every week";
+"onboarding.3.demo.step3" = "Race day!";
+"onboarding.3.demo.done" = "Goal complete!";
+"onboarding.4.title" = "Just talk";
+"onboarding.4.subtitle" = "Speak naturally and Nexa answers out loud. No typing needed.";
+"onboarding.4.demo.heard" = "What should I cook tonight?";
+"onboarding.5.title" = "Private by design";
+"onboarding.5.subtitle" = "No sign-up and no account. Your chats and goals stay on this device.";
+"onboarding.5.chip1" = "No account needed";
+"onboarding.5.chip2" = "Chats stay on your device";
+"onboarding.5.chip3" = "Secure, encrypted connection";
+"onboarding.start" = "Get started";
+
+/* MARK: - Spaces & sidebar */
+"space.chat" = "Chat";
+"space.ideas" = "Ideas";
+"space.goals" = "Goals";
+"space.voice" = "Voice mode";
+"sidebar.open" = "Menu";
+"sidebar.new_chat" = "New chat";
+"sidebar.search" = "Search chats";
+"sidebar.no_chats" = "Your chats will appear here.";
+"sidebar.no_results" = "No chats found.";
+"sidebar.plan.free" = "Nexa Free";
+"sidebar.plan.premium" = "Nexa Premium";
+"history.pinned" = "Pinned";
+"history.today" = "Today";
+"history.yesterday" = "Yesterday";
+"history.week" = "Previous 7 days";
+"history.month" = "Previous 30 days";
+"history.older" = "Older";
+
+/* MARK: - Plan */
+"plan.checking" = "Checking your plan…";
+"plan.premium" = "Premium";
+"plan.free_none" = "No free messages left";
+"plan.free_one" = "1 free message left";
+"plan.free_many" = "%d free messages left";
+"plan.lifetime" = "Premium for life";
+"plan.until" = "Premium until %@";
+
+/* MARK: - Chat */
+"chat.thinking" = "Thinking";
+"chat.scroll_bottom" = "Scroll to the latest message";
+"chat.empty.headline" = "What can I help with?";
+"menu.upgrade" = "Upgrade to Premium";
+"topbar.get_premium" = "Get Premium";
+"chat.you" = "You";
+"chat.untitled" = "New chat";
+"chat.rename" = "Rename chat";
+"chat.rename.placeholder" = "Chat name";
+"chat.pin" = "Pin chat";
+"chat.unpin" = "Unpin chat";
+"chat.share" = "Share chat";
+"chat.delete" = "Delete chat";
+"chat.delete.title" = "Delete this chat?";
+"chat.delete.message" = "It will be removed from this device. This can't be undone.";
+"chat.edit" = "Edit and resend";
+"chat.retry" = "Try again";
+"chat.read_aloud" = "Read aloud";
+"chat.regenerate" = "Answer again";
+"chat.limit.title" = "You've used your free messages";
+"chat.limit.subtitle" = "Go Premium to keep chatting.";
+"chat.limit.action" = "Upgrade";
+"markdown.code" = "Code";
+
+/* MARK: - Composer */
+"composer.ask" = "Ask anything";
+"composer.listening" = "Listening…";
+"composer.more" = "More options";
+"composer.send" = "Send";
+"composer.dictate" = "Dictate";
+"composer.stop_dictation" = "Stop dictation";
+"actions.voice.subtitle" = "Talk with Nexa hands-free";
+"actions.ideas.subtitle" = "Find something to ask";
+"actions.goals.subtitle" = "Plan what matters to you";
+
+/* MARK: - Errors */
+"error.generic" = "Something went wrong. Please try again.";
+"error.network" = "No connection. Check your internet and try again.";
+"error.secure_connection" = "A secure connection couldn't be made. If you use a VPN or proxy, turn it off and try again.";
+"error.security" = "The answer couldn't be verified, so it wasn't shown. Please try again.";
+"error.free_limit" = "You've used all your free messages.";
+"error.premium_ended" = "Your Premium has ended.";
+"error.daily_limit" = "You've reached today's limit. Come back tomorrow.";
+"error.ai_unavailable" = "Nexa is very busy right now. Please try again in a moment.";
+"error.rate_limited" = "Too many messages at once. Please wait a moment.";
+"error.message_too_long" = "This message is too long. Try making it shorter.";
+"error.history_too_long" = "This chat is very long. Start a new chat to continue.";
+"error.empty_message" = "Type a message first.";
+"error.app_disabled" = "Nexa is unavailable at the moment. Please try again later.";
+"error.device_revoked" = "This device can no longer use Nexa. Please contact support.";
+"error.forbidden" = "Access denied. Please try again later.";
+"error.update_app" = "Please update Nexa from the App Store to continue.";
+
+/* MARK: - Speech */
+"speech.error.permission" = "Allow microphone and speech recognition in Settings to talk to Nexa.";
+"speech.error.unavailable" = "Speech recognition isn't available right now.";
+
+/* MARK: - Voice mode */
+"voice.status.idle" = "Tap to talk";
+"voice.status.listening" = "Listening…";
+"voice.status.thinking" = "Thinking…";
+"voice.status.speaking" = "Speaking…";
+"voice.hint" = "Ask anything. Pause when you're done and Nexa will answer out loud.";
+"voice.say_something" = "Go ahead, I'm listening.";
+"voice.stop_speaking" = "Stop speaking";
+"voice.auto_listen" = "Keep listening after answers";
+"voice.hands_free_on" = "Hands-free";
+"voice.hands_free_off" = "Tap to talk";
+"voice.status.muted" = "Microphone off";
+"voice.mute" = "Turn the microphone off";
+"voice.unmute" = "Turn the microphone on";
+
+/* MARK: - Ideas */
+"ideas.title" = "Ideas";
+"ideas.subtitle" = "Ready-made ways Nexa can help. Tap one to start a chat.";
+"ideas.search" = "Search ideas";
+"idea.category.all" = "All";
+"idea.category.productivity" = "Productivity";
+"idea.category.writing" = "Writing";
+"idea.category.learning" = "Learning";
+"idea.category.health" = "Health";
+"idea.category.money" = "Money";
+"idea.category.travel" = "Travel";
+"idea.category.fun" = "Fun";
+
+"idea.plan_day.title" = "Plan my day";
+"idea.plan_day.subtitle" = "Turn your to-do list into a realistic schedule, with breaks.";
+"idea.plan_day.prompt" = "Help me plan my day. Here's what I need to get done: ";
+"idea.follow_up.title" = "Write a polite follow-up";
+"idea.follow_up.subtitle" = "Nudge someone who hasn't replied, without sounding pushy.";
+"idea.follow_up.prompt" = "Write a short, polite follow-up email to someone who hasn't replied to me about ";
+"idea.summarize.title" = "Summarize my notes";
+"idea.summarize.subtitle" = "Paste messy notes and get clear key points and action items.";
+"idea.summarize.prompt" = "Summarize these notes into key points and action items:\n\n";
+"idea.birthday.title" = "Write a birthday message";
+"idea.birthday.subtitle" = "Warm, funny or heartfelt, for anyone in your life.";
+"idea.birthday.prompt" = "Write a warm birthday message for my ";
+"idea.caption.title" = "Caption my photo";
+"idea.caption.subtitle" = "Catchy captions for your next post.";
+"idea.caption.prompt" = "Give me 5 catchy captions for a photo of ";
+"idea.rewrite.title" = "Make my text sound better";
+"idea.rewrite.subtitle" = "Fix the grammar and tone while keeping your voice.";
+"idea.rewrite.prompt" = "Improve the grammar and tone of this text, keeping my voice:\n\n";
+"idea.explain.title" = "Explain it simply";
+"idea.explain.subtitle" = "Any topic, explained like you're twelve.";
+"idea.explain.prompt" = "Explain this to me simply, like I'm 12: ";
+"idea.language.title" = "Practice a language";
+"idea.language.subtitle" = "Short lessons and quizzes in any language.";
+"idea.language.prompt" = "Give me a short beginner lesson in ";
+"idea.quiz.title" = "Quiz me";
+"idea.quiz.subtitle" = "Test what you know on any subject.";
+"idea.quiz.prompt" = "Quiz me with 5 questions about ";
+"idea.workout.title" = "Build a workout plan";
+"idea.workout.subtitle" = "A weekly plan that fits your level and your schedule.";
+"idea.workout.prompt" = "Create a 4-week workout plan for me. My level: beginner. Days per week: 3. My goal: ";
+"idea.meals.title" = "Plan healthy meals";
+"idea.meals.subtitle" = "A week of simple meals, with a shopping list.";
+"idea.meals.prompt" = "Plan 7 days of simple, healthy meals with a shopping list. My preferences: ";
+"idea.sleep.title" = "Sleep better";
+"idea.sleep.subtitle" = "A calming evening routine for better rest.";
+"idea.sleep.prompt" = "Suggest an evening routine to help me fall asleep faster. I usually go to bed at ";
+"idea.budget.title" = "Make a monthly budget";
+"idea.budget.subtitle" = "Split your income into needs, wants and savings.";
+"idea.budget.prompt" = "Help me make a monthly budget. My monthly income is ";
+"idea.savings.title" = "Save for something big";
+"idea.savings.subtitle" = "A step-by-step savings plan with a timeline.";
+"idea.savings.prompt" = "Make a savings plan for me. I want to save for ";
+"idea.subscriptions.title" = "Cut my subscriptions";
+"idea.subscriptions.subtitle" = "Decide what to keep and what to cancel.";
+"idea.subscriptions.prompt" = "Help me decide which of these subscriptions to cancel: ";
+"idea.trip.title" = "Plan a trip";
+"idea.trip.subtitle" = "A day-by-day itinerary for any destination.";
+"idea.trip.prompt" = "Plan a 3-day trip to ";
+"idea.packing.title" = "Packing checklist";
+"idea.packing.subtitle" = "Never forget the essentials again.";
+"idea.packing.prompt" = "Make a packing checklist for a trip to ";
+"idea.dinner.title" = "What's for dinner?";
+"idea.dinner.subtitle" = "Recipes from what's already in your fridge.";
+"idea.dinner.prompt" = "Suggest 3 dinner recipes using: ";
+"idea.gift.title" = "Find the perfect gift";
+"idea.gift.subtitle" = "Thoughtful gift ideas for any budget.";
+"idea.gift.prompt" = "Suggest 5 gift ideas for my ";
+"idea.date_night.title" = "Plan a date night";
+"idea.date_night.subtitle" = "Fresh ideas, at home or out.";
+"idea.date_night.prompt" = "Give me 5 date night ideas for ";
+
+/* MARK: - Goals */
+"goals.headline" = "Your goals";
+"goals.status.none" = "No goals yet";
+"goals.status.one" = "1 goal in progress";
+"goals.status.many" = "%d goals in progress";
+"goals.intro.title" = "Turn your goals into a real plan";
+"goals.intro.subtitle" = "Pick a category below, add steps, and ask Nexa to plan the way there.";
+"goals.section.active" = "In progress";
+"goals.section.done" = "Done";
+"goals.show_more" = "Show %d more";
+"goals.show_less" = "Show less";
+"goals.create" = "Create a goal";
+"goals.new" = "New goal";
+"goals.clear_done" = "Delete completed goals";
+"goals.clear_done.title" = "Delete completed goals?";
+"goals.clear_done.message" = "All goals marked as done will be removed.";
+"goals.next_step" = "Next: %@";
+"goals.detail.title" = "Goal";
+"goals.steps" = "Steps";
+"goals.add_step" = "Add a step";
+"goals.ask_lumi" = "Ask Nexa for a plan";
+"goals.ask_prompt" = "Help me make a simple, step-by-step plan to reach my goal: %@.%@";
+"goals.mark_done" = "Mark as done";
+"goals.mark_active" = "Mark as not done";
+"goals.delete.title" = "Delete this goal?";
+"goals.delete.message" = "This can't be undone.";
+"goals.editor.new" = "New goal";
+"goals.editor.edit" = "Edit goal";
+"goals.editor.title" = "Goal";
+"goals.editor.title.placeholder" = "e.g. Run a half marathon";
+"goals.editor.details" = "Details";
+"goals.editor.details.placeholder" = "Why it matters, or what done looks like";
+"goals.editor.category" = "Category";
+"goals.editor.target" = "Target date";
+"goal.category.health" = "Health";
+"goal.category.fitness" = "Fitness";
+"goal.category.money" = "Money";
+"goal.category.career" = "Career";
+"goal.category.learning" = "Learning";
+"goal.category.relationships" = "Relationships";
+"goal.category.home" = "Home";
+"goal.category.travel" = "Travel";
+
+/* MARK: - Paywall */
+"paywall.title" = "Upgrade to %@ Premium";
+"paywall.subtitle" = "Your assistant, without limits.";
+"paywall.feature.unlimited" = "Unlimited messages";
+"paywall.feature.voice" = "Unlimited voice conversations";
+"paywall.feature.goals" = "Plans for every goal";
+"paywall.plan.yearly" = "Yearly";
+"paywall.plan.monthly" = "Monthly";
+"paywall.plan.weekly" = "Weekly";
+"paywall.best_value" = "Best value";
+"paywall.per.day" = "per day";
+"paywall.per.week" = "per week";
+"paywall.per.month" = "per month";
+"paywall.per.year" = "per year";
+"paywall.cta.trial" = "Start free trial";
+"paywall.restore" = "Restore purchases";
+"paywall.cta.continue" = "Continue";
+"paywall.per_week_short" = "%@/week";
+"paywall.trial.tag" = "Free trial";
+"paywall.disclosure.short" = "Subscriptions renew automatically until cancelled. Cancel anytime in your Apple Account settings.";
+"paywall.connecting" = "Connecting to the App Store…";
+"paywall.error.title" = "Something went wrong";
+"paywall.pending.title" = "Almost there";
+"paywall.feature.unlimited.sub" = "Chat as much as you like, every day";
+"paywall.feature.images.sub" = "Turn any idea into a picture";
+"paywall.feature.voice.sub" = "Talk with Nexa hands-free";
+"paywall.feature.goals.sub" = "Step-by-step plans that keep you going";
+"paywall.active.title" = "You have %@ Premium";
+"paywall.active.subtitle" = "Everything is unlocked. Enjoy!";
+"paywall.active.continue" = "Continue";
+"paywall.terms" = "Terms of Use";
+"paywall.privacy" = "Privacy Policy";
+"paywall.unavailable" = "Plans couldn't be loaded. Check your connection and try again.";
+
+/* MARK: - Purchases */
+"purchase.pending" = "Your purchase is waiting for approval. Premium will unlock as soon as it's approved.";
+"purchase.restore.none" = "No purchases to restore were found.";
+"purchase.error.generic" = "The purchase couldn't be completed. Please try again.";
+"purchase.error.network" = "The purchase couldn't be confirmed. Check your connection; it will be confirmed automatically later.";
+"purchase.error.unavailable" = "This plan isn't available right now.";
+"purchase.error.invalid" = "This purchase couldn't be verified.";
+"purchase.error.not_premium" = "This purchase doesn't include Premium.";
+"purchase.error.expired" = "This subscription has expired.";
+"purchase.error.refunded" = "This purchase was refunded.";
+"purchase.error.store" = "The App Store isn't reachable right now. Please try again later.";
+
+/* MARK: - Settings */
+"settings.title" = "Settings";
+"settings.plan.free" = "Free plan";
+"settings.plan.premium" = "Nexa Premium";
+"settings.plan.upgrade" = "Upgrade";
+"settings.section.assistant" = "Nexa";
+"settings.section.app" = "App";
+"settings.section.purchases" = "Purchases";
+"settings.section.data" = "Your data";
+"settings.section.support" = "Support";
+"settings.section.legal" = "Legal";
+"settings.personalize" = "Name";
+"settings.voice" = "Voice";
+"settings.auto_read" = "Read answers aloud";
+"settings.language" = "Language";
+"settings.haptics" = "Haptics";
+"settings.manage_subscription" = "Manage subscription";
+"settings.delete_chats" = "Delete all chats";
+"settings.delete_chats.title" = "Delete all chats?";
+"settings.delete_chats.message" = "Every chat on this device will be removed. This can't be undone.";
+"settings.rate" = "Rate Nexa AI";
+"settings.share" = "Share Nexa AI";
+"settings.share.message" = "Meet Nexa AI, my personal AI assistant.";
+"settings.contact" = "Contact us";
+"settings.privacy" = "Privacy Policy";
+"settings.terms" = "Terms of Use";
+"settings.about.private" = "No account needed. Your chats stay on this device.";
+"settings.version" = "Version %@";
+"appearance.system" = "System";
+"appearance.light" = "Light";
+"appearance.dark" = "Dark";
+"language.more_soon" = "More languages are coming soon.";
+"personalize.name" = "What would you like to call your assistant?";
+"personalize.note" = "The new name appears everywhere in the app.";
+"personalize.reset" = "Go back to %@";
+
+/* MARK: - Voice settings */
+"voice.settings.speed" = "Speaking speed";
+"voice.settings.preview" = "Hear a preview";
+"voice.settings.sample" = "Hi! I'm %@, your personal assistant. How can I help you today?";
+"voice.settings.behaviour" = "Behaviour";
+"voice.settings.voices" = "Voice";
+"voice.settings.automatic" = "Automatic (best available)";
+"voice.settings.download_hint" = "More natural voices can be downloaded in the iPhone Settings app: Accessibility › Spoken Content › Voices.";
+"voice.quality.default" = "Standard";
+"voice.quality.enhanced" = "Enhanced";
+"voice.quality.premium" = "Premium";
+
+/* MARK: - Toasts */
+"toast.copied" = "Copied";
+"toast.email_copied" = "Email address copied";
+"support.mail.subject" = "Nexa AI support";
+"support.mail.footer" = "Nexa AI %@ · %@";
+"toast.renamed" = "Chat renamed";
+"toast.chat_deleted" = "Chat deleted";
+"toast.chats_deleted" = "All chats deleted";
+"toast.goal_created" = "Goal created";
+"toast.goal_saved" = "Goal saved";
+"toast.goal_deleted" = "Goal deleted";
+"toast.goal_done" = "Goal completed! 🎉";
+"toast.steps_done" = "All steps done! 🎉";
+"toast.goals_cleared" = "Completed goals deleted";
+"toast.premium_welcome" = "Welcome to Premium!";
+"toast.restored" = "Purchases restored";
+
+/* MARK: - Attachments */
+"attach.camera" = "Camera";
+"attach.photos" = "Photos";
+"attach.files" = "Files";
+"attach.note" = "Nexa reads the text in your photos and files on this iPhone and sends only that text with your message.";
+"attach.camera_name" = "Camera photo";
+"attach.photo_name" = "Photo";
+"attach.photo_numbered" = "Photo %d";
+"attachments.reading" = "Reading…";
+"attachments.ready" = "%@ characters read";
+"attachments.default_prompt" = "Please read this and tell me the key points.";
+"attachments.trimmed" = "(Shortened to fit.)";
+"attachments.error.no_text_image" = "No text found in this photo";
+"attachments.error.no_text" = "This file has no text";
+"attachments.error.unsupported" = "Nexa can't read this kind of file";
+"attachments.error.unreadable" = "This file couldn't be opened";
+"actions.calendar.subtitle" = "Your day, events and reminders";
+"chat.add_to_calendar" = "Add to calendar";
+"chat.remind_me" = "Remind me";
+
+/* MARK: - Calendar */
+"space.calendar" = "Calendar";
+"calendar.untitled" = "New event";
+"calendar.all_day" = "All day";
+"calendar.new_event" = "New event";
+"calendar.prompt.intro" = "Here is my schedule for %@:";
+"calendar.prompt.no_events" = "- Nothing planned yet.";
+"calendar.prompt.reminders" = "My open reminders:";
+"calendar.prompt.ask" = "Help me plan this day: what to focus on, when to take breaks, and how to fit everything in.";
+"calendar.empty.title" = "Nothing planned";
+"calendar.empty.subtitle" = "A free day. Ask Nexa how to make the most of it.";
+"calendar.plan.today" = "Plan my day with Nexa";
+"calendar.plan.day" = "Plan this day with Nexa";
+"calendar.plan.subtitle" = "Nexa turns your schedule into a simple plan.";
+"calendar.connect.title" = "Connect your calendar";
+"calendar.connect.subtitle" = "See your day at a glance and let Nexa help you plan it.";
+"calendar.connect.point1" = "Your events and reminders, right here";
+"calendar.connect.point2" = "Plan any day with Nexa in one tap";
+"calendar.connect.point3" = "Stays on your iPhone. Nothing is shared unless you send it.";
+"calendar.connect.action" = "Allow calendar access";
+"calendar.connect.settings" = "Open Settings";
+"reminders.title" = "Reminders";
+"reminders.new" = "New reminder";
+"reminders.placeholder" = "What do you want to remember?";
+"reminders.remind_me" = "Remind me on a day";
+"reminders.add" = "Add reminder";
+"reminders.error" = "The reminder couldn't be added. Allow Reminders access in Settings.";
+"reminders.empty" = "No open reminders. Nice!";
+"reminders.connect" = "Show my reminders";
+"reminders.denied" = "Reminders access is off. You can turn it on in Settings.";
+"toast.event_added" = "Added to your calendar";
+"toast.reminder_added" = "Reminder added";
+
+/* MARK: - Connected apps */
+"connect.title" = "Connected apps";
+"connect.subtitle" = "Choose what Nexa can use on this iPhone. You can change this any time.";
+"connect.search" = "Search connected apps";
+"connect.section.connected" = "Connected";
+"connect.section.available" = "Available";
+"connect.action" = "Connect";
+"connect.settings" = "Settings";
+"connect.privacy" = "Everything stays on this iPhone. Nexa only sends what you put in a message.";
+"connect.calendar" = "Calendar";
+"connect.calendar.detail" = "See and plan your events";
+"connect.reminders" = "Reminders";
+"connect.reminders.detail" = "See, add and tick off reminders";
+"connect.photos" = "Photos";
+"connect.photos.detail" = "Pick a photo to read its text";
+"connect.files" = "Files";
+"connect.files.detail" = "Share PDFs and text files";
+"connect.camera" = "Camera";
+"connect.camera.detail" = "Photograph a document or note";
+"connect.voice" = "Microphone & speech";
+"connect.voice.detail" = "Talk to Nexa and dictate";
+
+/* MARK: - Actions in chat (calendar, reminders, goals) */
+"event.default_title" = "Event";
+"action.add_event.reply" = "Sure! Here's the event. Tap **Allow** and I'll add it to your calendar.";
+"action.add_reminder.reply" = "Got it. Tap **Allow** and I'll add this to your reminders.";
+"action.add_goal.reply" = "Great goal! Tap **Allow** to add it to your goals, then we can plan the steps together.";
+"action.move_event.reply" = "I found it. Tap **Allow** to move it.";
+"action.cancel_event.reply" = "I found this event. Tap **Delete** to remove it from your calendar.";
+"action.not_found.reply" = "I couldn't find that event on your calendar. Here's what I see for that day:";
+"action.needs_access.reply" = "I can help with your calendar once you connect it.";
+"action.agenda.none" = "You have nothing planned %@. Enjoy the free time!";
+"action.agenda.one" = "You have 1 event %@:";
+"action.agenda.many" = "You have %d events %@:";
+"action.today" = "today";
+"action.tomorrow" = "tomorrow";
+"action.add_event.headline" = "%@ wants to add an event";
+"action.move_event.headline" = "%@ wants to move an event";
+"action.cancel_event.headline" = "%@ wants to delete an event";
+"action.add_reminder.headline" = "%@ wants to add a reminder";
+"action.add_goal.headline" = "%@ wants to add a goal";
+"action.goal.detail" = "New goal in Goals";
+"action.reminder.no_date" = "No date";
+"action.deny" = "Deny";
+"action.allow" = "Allow";
+"action.allow_delete" = "Delete";
+"action.declined" = "Not changed";
+"action.connected" = "Calendar connected";
+"action.open_calendar" = "Open calendar";
+"action.plan_with_lumi" = "Plan with Nexa";
+"action.error.calendar_access" = "Calendar access is off, so I couldn't do that.";
+"action.error.generic" = "That didn't work. Please try again.";
+"toast.event_moved" = "Event moved";
+"toast.event_cancelled" = "Event deleted";
+"suggest.agenda.title" = "What's on my calendar?";
+"suggest.agenda.subtitle" = "See your day at a glance";
+"suggest.agenda.prompt" = "What's on my calendar today?";
+"suggest.event.title" = "Add an event";
+"suggest.event.subtitle" = "Lunch with Sam on Friday at 1pm";
+"suggest.event.prompt" = "Add lunch with Sam on Friday at 1pm";
+"suggest.reminder.title" = "Set a reminder";
+"suggest.reminder.subtitle" = "Call mom at 6pm";
+"suggest.reminder.prompt" = "Remind me to call mom at 6pm";
+"composer.hint.event" = "Add gym tomorrow at 7am";
+"composer.hint.reminder" = "Remind me to buy milk tonight";
+"composer.hint.agenda" = "What's on my calendar tomorrow?";
+"composer.hint.idea" = "Help me write a birthday message";
+
+
+/* MARK: - Daily allowance */
+"plan.daily_none" = "No free messages left today";
+"plan.daily_one" = "1 free message left today";
+"plan.daily_many" = "%d free messages left today";
+"chat.limit.daily_title" = "You've used today's free messages";
+"chat.limit.daily_subtitle" = "They reset tomorrow. Go Premium for unlimited.";
+"error.daily_free_limit" = "You've used today's free messages. Go Premium for unlimited messages, or come back tomorrow.";
+
+/* MARK: - Images (Premium) */
+"space.images" = "Images";
+"images.placeholder" = "Describe the image you want…";
+"images.create" = "Create image";
+"images.create_premium" = "Create with Premium";
+"images.create_in_chat" = "Create an image";
+"images.gallery" = "Your images";
+"images.inspiration" = "Try one of these";
+"images.idea.1" = "A cozy cabin in snowy mountains at sunset";
+"images.idea.2" = "A cute robot watering plants, 3D render";
+"images.idea.3" = "Watercolor of a little café in Paris";
+"images.idea.4" = "A neon city street at night, anime style";
+"images.open" = "Open";
+"images.section.style" = "Style";
+"images.section.shape" = "Shape";
+"images.surprise" = "Surprise me";
+"images.idea.5" = "A tiny dragon reading a book by candlelight";
+"images.idea.6" = "A floating island with waterfalls, fantasy art";
+"images.idea.7" = "Pencil sketch of an old lighthouse by the sea";
+"images.idea.8" = "A golden retriever astronaut on the moon";
+"composer.image.chip" = "Image";
+"composer.image.placeholder" = "Describe an image…";
+"composer.image.toggle" = "Create an image";
+"composer.image.end" = "Stop creating images";
+"composer.image.send" = "Create image";
+"action.create_image.done_reply" = "Here's your image! ✨";
+"images.premium.title" = "Create images with Premium";
+"images.premium.subtitle" = "Turn any idea into a picture in seconds.";
+"images.unlock" = "Unlock with Premium";
+"images.style.auto" = "Auto";
+"images.style.photo" = "Photo";
+"images.style.illustration" = "Illustration";
+"images.style.threeD" = "3D";
+"images.style.anime" = "Anime";
+"images.style.watercolor" = "Watercolor";
+"images.style.sketch" = "Sketch";
+"images.aspect.square" = "Square";
+"images.aspect.portrait" = "Portrait";
+"images.aspect.landscape" = "Landscape";
+"images.creating.1" = "Imagining…";
+"images.creating.2" = "Mixing colours…";
+"images.creating.3" = "Adding details…";
+"images.save" = "Save";
+"images.again" = "Use again";
+"images.error.premium" = "Creating images is a Premium feature.";
+"images.error.not_ready" = "Image creation is almost ready. Please try again soon.";
+"images.error.empty" = "Describe the image you want first.";
+"images.error.daily_limit" = "You've created today's images. More tomorrow!";
+"images.error.refused" = "That image can't be created. Try describing it differently.";
+"images.error.unavailable" = "Image creation is busy right now. Please try again.";
+"images.left_today" = "%d left today";
+"actions.images.subtitle" = "Describe it and Nexa creates it";
+"chat.create_image_prefill" = "Create an image of ";
+"action.create_image.reply" = "On it! Creating your image…";
+"action.create_image.premium" = "I'd love to create that! Creating images is part of Premium.";
+"action.create_image.headline" = "%@ is creating an image";
+"action.create_image.headline_locked" = "%@ can create this with Premium";
+"action.create_image.headline_ready" = "%@ is ready to create this";
+"paywall.feature.images" = "Create images from your words";
+"suggest.image.title" = "Create an image";
+"suggest.image.subtitle" = "A cozy cabin in the snow";
+"suggest.image.prompt" = "Create an image of a cozy cabin in snowy mountains at sunset";
+"toast.image_created" = "Image created";
+"toast.image_saved" = "Saved to Photos";
+"toast.image_deleted" = "Image deleted";

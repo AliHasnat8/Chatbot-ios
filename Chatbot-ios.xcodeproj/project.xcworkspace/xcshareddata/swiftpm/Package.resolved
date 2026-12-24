@@ -1,0 +1,15 @@
+{
+  "originHash" : "12b07df191d80e4b41def3af138923adbf55b6bb01c67f2c04e2ac19ac46fd27",
+  "pins" : [
+    {
+      "identity" : "localize-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ALL-SPMS/Localize-Swift.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "0aa221fed0512772eaad04171d966b8d77b15212"
+      }
+    }
+  ],
+  "version" : 3
+}
