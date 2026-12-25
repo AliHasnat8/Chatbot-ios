@@ -349,7 +349,7 @@ struct PaywallView: View {
         let needsRetry = purchases.loadState == .failed && !ready
         return VStack(spacing: 6) {
             if account.isPremium {
-                PrimaryButton(title: "paywall.active.continue".localized(), systemImage: "arrow.right") {
+                PrimaryButton(title: "paywall.active.continue".localized(), systemImage: "arrow.forward") {
                     router.dismissFullScreen()
                 }
             } else if needsRetry {
@@ -359,7 +359,7 @@ struct PaywallView: View {
             } else {
                 PrimaryButton(
                     title: model.ctaTitle(in: purchases.plans),
-                    systemImage: "arrow.right",
+                    systemImage: "arrow.forward",
                     isLoading: !ready,
                     shimmers: true
                 ) {
@@ -481,7 +481,7 @@ private struct PlanColumn: View {
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(plan.weeklyPrice == nil ? Color.clear : AppColor.premiumSoft, in: Capsule())
-                Label("paywall.trial.tag".localized(), systemImage: "gift.fill")
+                Label(plan.trialText, systemImage: "gift.fill")
                     .font(AppFont.caption)
                     .foregroundStyle(AppColor.success)
                     .lineLimit(1)
@@ -499,10 +499,14 @@ private struct PlanColumn: View {
                 if id == .yearly {
                     Text("paywall.best_value".localized())
                         .font(AppFont.caption)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         .foregroundStyle(AppColor.textOnPremium)
                         .padding(.horizontal, AppSpacing.xs)
                         .padding(.vertical, 3)
                         .background(AppColor.premiumGradient, in: Capsule())
+                        // Clear of the checkmark in the corner; long words shrink instead.
+                        .padding(.horizontal, Responsive.size(16))
                         .offset(y: -10)
                 }
             }

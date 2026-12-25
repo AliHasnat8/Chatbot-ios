@@ -9,6 +9,7 @@
 import AVFoundation
 import Foundation
 import Localize_Swift
+import NaturalLanguage
 import Observation
 
 @Observable
@@ -44,7 +45,7 @@ final class SpeechSynthesizer {
 
         prepareAudioSession()
         let utterance = AVSpeechUtterance(string: spoken)
-        utterance.voice = voice
+        utterance.voice = voice(for: spoken)
         utterance.rate = Self.rate(for: settings.speechRate)
         utterance.pitchMultiplier = 1.05
         utterance.postUtteranceDelay = 0.05
@@ -69,6 +70,19 @@ final class SpeechSynthesizer {
         }
         return Self.voices(for: Localize.currentLanguage()).first
             ?? AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode())
+    }
+
+    /// The voice for this text: the usual one, unless the text is in another language
+    /// (an answer in French while the app is in English), then the best voice for that language.
+    private func voice(for text: String) -> AVSpeechSynthesisVoice? {
+        let usual = voice
+        let recognizer = NLLanguageRecognizer()
+        recognizer.processString(String(text.prefix(400)))
+        guard let language = recognizer.dominantLanguage?.rawValue,
+              let confidence = recognizer.languageHypotheses(withMaximum: 1)[NLLanguage(language)], confidence > 0.6
+        else { return usual }
+        if let usual, usual.language.hasPrefix(String(language.prefix(2))) { return usual }
+        return Self.voices(for: language).first ?? usual
     }
 
     /// Installed voices for a language, best quality first.

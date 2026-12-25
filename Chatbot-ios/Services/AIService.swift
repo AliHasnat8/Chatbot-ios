@@ -171,6 +171,11 @@ final class AIService {
             throw ChatbotError.invalidResponse
         }
         #endif
+        // App Review 5.1.2(i): nothing goes to the Gemini API before the user's OK.
+        guard await AIConsent.shared.ensure() else {
+            report("Sending to the Gemini API is not allowed by the user → nothing sent.")
+            throw AIConsent.Declined()
+        }
         let reply = try await askAPI(message, history: history)
         lastEngine = .chatbotAPI
         report("☁️ Answered with \(Engine.chatbotAPI.rawValue).")

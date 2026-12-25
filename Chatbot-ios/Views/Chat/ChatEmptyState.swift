@@ -37,7 +37,7 @@ struct ChatEmptyState: View {
                                 chat.startNewChat()
                                 chat.startImageMode()
                             } else {
-                                chat.startNewChat(prefill: item.promptKey.localized())
+                                chat.startNewChat(prefill: item.promptKey.localized(), intent: item.intent())
                             }
                         }
                         .entrance(.slideTrailing(distance: 40), delay: 0.15 + Double(index) * 0.05)
@@ -66,6 +66,27 @@ struct ActionSuggestion: Identifiable {
     var titleKey: String { "suggest.\(id).title" }
     var subtitleKey: String { "suggest.\(id).subtitle" }
     var promptKey: String { "suggest.\(id).prompt" }
+
+    /// The action the chip's text describes, so it works in every language.
+    func intent(now: Date = .now) -> ActionIntent? {
+        let calendar = Calendar.current
+        switch id {
+        case "agenda":
+            return .showAgenda(day: now)
+        case "event":
+            // "Lunch with Sam on Friday at 1pm", for one hour.
+            guard let start = calendar.nextDate(after: now, matching: DateComponents(hour: 13, minute: 0, weekday: 6),
+                                                matchingPolicy: .nextTime) else { return nil }
+            return .addEvent(title: "suggest.event.item".localized(), start: start,
+                             end: start.addingTimeInterval(3600), isAllDay: false)
+        case "reminder":
+            // "Call mom at 6pm": today, or tomorrow once 6pm has passed.
+            let due = calendar.nextDate(after: now, matching: DateComponents(hour: 18, minute: 0), matchingPolicy: .nextTime)
+            return .addReminder(title: "suggest.reminder.item".localized(), due: due)
+        default:
+            return nil
+        }
+    }
 
     static var all: [ActionSuggestion] {
         [

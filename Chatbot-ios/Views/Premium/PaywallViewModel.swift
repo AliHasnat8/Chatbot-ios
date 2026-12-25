@@ -99,4 +99,12 @@ extension PlanInfo {
     var periodText: String {
         period.map { "paywall.per.\($0.rawValue)".localized() } ?? ""
     }
+
+    /// "3 days free": the trial's length, which App Review wants shown next to the price.
+    var trialText: String {
+        guard let unit = trialPeriod else { return "paywall.trial.tag".localized() }
+        let count = max(trialLength, 1)
+        let key = "paywall.trial.\(unit.rawValue)" + (count == 1 ? ".one" : "")
+        return String(format: key.localized(), count)
+    }
 }

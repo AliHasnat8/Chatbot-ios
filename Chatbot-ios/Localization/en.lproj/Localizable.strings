@@ -293,6 +293,14 @@
 "paywall.cta.continue" = "Continue";
 "paywall.per_week_short" = "%@/week";
 "paywall.trial.tag" = "Free trial";
+"paywall.trial.day.one" = "%d day free";
+"paywall.trial.day" = "%d days free";
+"paywall.trial.week.one" = "%d week free";
+"paywall.trial.week" = "%d weeks free";
+"paywall.trial.month.one" = "%d month free";
+"paywall.trial.month" = "%d months free";
+"paywall.trial.year.one" = "%d year free";
+"paywall.trial.year" = "%d years free";
 "paywall.disclosure.short" = "Subscriptions renew automatically until cancelled. Cancel anytime in your Apple Account settings.";
 "paywall.connecting" = "Connecting to the App Store…";
 "paywall.error.title" = "Something went wrong";
@@ -498,9 +506,11 @@
 "suggest.event.title" = "Add an event";
 "suggest.event.subtitle" = "Lunch with Sam on Friday at 1pm";
 "suggest.event.prompt" = "Add lunch with Sam on Friday at 1pm";
+"suggest.event.item" = "Lunch with Sam";
 "suggest.reminder.title" = "Set a reminder";
 "suggest.reminder.subtitle" = "Call mom at 6pm";
 "suggest.reminder.prompt" = "Remind me to call mom at 6pm";
+"suggest.reminder.item" = "Call mom";
 "composer.hint.event" = "Add gym tomorrow at 7am";
 "composer.hint.reminder" = "Remind me to buy milk tonight";
 "composer.hint.agenda" = "What's on my calendar tomorrow?";
@@ -580,3 +590,24 @@
 "toast.image_created" = "Image created";
 "toast.image_saved" = "Saved to Photos";
 "toast.image_deleted" = "Image deleted";
+
+/* AI consent (App Review 5.1.2(i)): before anything is sent to the Gemini API */
+"consent.title" = "Before we chat";
+"consent.subtitle" = "Here's what happens to your messages.";
+"consent.gemini.title" = "Answered by Google Gemini";
+"consent.gemini.body" = "To create answers and images, your message, recent turns of the chat and any text read from your attachments are sent over an encrypted connection to the Google Gemini API.";
+"consent.storage.title" = "Not stored on our server";
+"consent.storage.body" = "Our server only passes your message to Gemini and sends the answer back. Your chats are saved only on this device.";
+"consent.identity.title" = "No account, no tracking";
+"consent.identity.body" = "We never ask for your name or email. Please don't share sensitive personal details in your chats.";
+"consent.policy" = "Read our Privacy Policy";
+"consent.agree" = "Agree and continue";
+"consent.decline" = "Not now";
+"consent.keep" = "Keep allowing";
+"consent.revoke" = "Stop sharing";
+"consent.footer" = "You can change this anytime in Settings.";
+"consent.error" = "Your OK is needed before messages can be sent to Google Gemini. Tap Try again to review it.";
+"consent.error.image" = "Your OK is needed before image prompts can be sent to Google Gemini.";
+"settings.ai_data" = "AI & your data";
+"settings.ai_data.on" = "Allowed";
+"settings.ai_data.off" = "Not allowed";

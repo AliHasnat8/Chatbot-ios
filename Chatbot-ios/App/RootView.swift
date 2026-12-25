@@ -26,10 +26,12 @@ struct RootView: View {
                 .transition(.appFlow)
                 .remountOnLanguageChange(services.localization)
         }
+        .localized(with: services.localization)
         .injecting(services)
         .sheet(item: $router.sheet) { sheet in
             SheetDestinationView(sheet: sheet)
                 .remountOnLanguageChange(services.localization)
+                .localized(with: services.localization)
                 .injecting(services)
                 .presentationDetents(sheet.detents)
                 .presentationDragIndicator(sheet.showsDragIndicator ? .visible : .hidden)
@@ -40,6 +42,7 @@ struct RootView: View {
         .fullScreenCover(item: $router.fullScreenCover) { cover in
             SheetDestinationView(sheet: cover)
                 .remountOnLanguageChange(services.localization)
+                .localized(with: services.localization)
                 .injecting(services)
                 .tint(AppColor.brand)
         }
@@ -70,6 +73,10 @@ struct RootView: View {
             services.settings.appearance.apply(animated: false)
             services.purchases.startListening()
             #if DEBUG
+            // LUMI_AI_CONSENT=1 / 0: answer the Gemini consent without the sheet (store screenshots, tests).
+            if let consent = ProcessInfo.processInfo.environment["LUMI_AI_CONSENT"] {
+                AIConsent.shared.setForTesting(consent == "1")
+            }
             // LUMI_PREVIEW_PREMIUM=1: the Premium UI with a made-up plan (never saved, nothing
             // sent: image requests make a sample picture on the device). Debug builds only.
             if let showcase = ProcessInfo.processInfo.environment["LUMI_SHOWCASE"] {

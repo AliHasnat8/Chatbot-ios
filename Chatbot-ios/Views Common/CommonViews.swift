@@ -69,7 +69,7 @@ struct TopBarTitle: View {
                 .font(AppFont.title2)
                 .foregroundStyle(AppColor.textPrimary)
                 .lineLimit(1)
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.system(size: Responsive.size(12), weight: .bold))
                 .foregroundStyle(AppColor.textTertiary)
         }

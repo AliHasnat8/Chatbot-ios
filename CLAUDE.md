@@ -55,6 +55,13 @@ A brand-new iPhone/iPad chatbot app, built from scratch in this project. It talk
   available or the on-device model fails. Every decision prints `[Nexa AI] …` to the Xcode console (never the
   message text). On-device answers do not touch the server and update no plan; the daily allowance above
   applies to them instead of the server's free messages.
+- **AI consent** (owner, 2026-12-25; App Review guideline 5.1.2(i)): before anything first goes to the Chatbot API (a chat
+  answer or an image), `Services/AIConsent.swift` shows `Views/Privacy/AIConsentView.swift` ("Before we chat": messages go
+  over an encrypted connection to the **Google Gemini API**, chats are not stored on our server, no account / tracking,
+  Privacy Policy link). "Not now" sends nothing (the message shows Try again). Changed in Settings → Legal → "AI & your
+  data". Answers made on the device never ask. This screen is the one place the app names Google Gemini (owner's decision);
+  everywhere else the engine stays unnamed. Debug: `SIMCTL_CHILD_LUMI_AI_CONSENT=1|0` sets it,
+  `SIMCTL_CHILD_LUMI_AI_CONSENT_ANSWER=agree|decline` presses a button by itself.
   FoundationModels is weak-linked (`OTHER_LDFLAGS -weak_framework FoundationModels`) so the app still launches
   on iOS 17–25; keep every use behind `#available(iOS 26.0, *)`.
 - **Actions from the chat** (Muse-style, added 2026-12-23): `Services/IntentParser.swift` recognises, on the
@@ -62,7 +69,8 @@ A brand-new iPhone/iPad chatbot app, built from scratch in this project. It talk
   …", "cancel my …", "add a goal to …". `ChatController.handle` answers with an `AssistantAction` card (Deny /
   Edit / Allow; nothing changes before Allow); `perform` writes with EventKit / `GoalStore`. These never call
   the API (no free message used) and are left out of the history. Everything else still goes to the AI.
-  Translate the phrases in `IntentParser` when the app gets more languages.
+  `IntentParser` reads **English only**: in other languages typed commands go to the AI, but the new-chat suggestion
+  chips carry their action (`ActionSuggestion.intent()`, used while the chip's text is sent unchanged).
 - The 3D mascot is a stand-in built in code (`Character/LumiRig.swift`) until the designer's `Nexa.usdz` (or `Lumi.usdz`) arrives
   (`Docs/Lumi-3D-Character-Brief.md`); dropping the file into `Chatbot-ios/Character/` switches to it.
 - **Links** (owner's, 2026-12-24) are all in `Core/Links/AppLinks.swift`: App ID `6849458606`, support email
@@ -82,6 +90,11 @@ A brand-new iPhone/iPad chatbot app, built from scratch in this project. It talk
   model by the debug-only `App/AppIconExporter.swift`: launch with `SIMCTL_CHILD_LUMI_EXPORT_ICON=1`, then copy
   `AppIcon-Light.png` (→ `AppIcon.png`), `AppIcon-Dark.png` and `AppIcon-Tinted.png` from the app's Documents folder (it also writes `Mascot.png`, the transparent mascot used by the store screenshots) into
   `Assets.xcassets/AppIcon.appiconset`. Light and dark have no alpha channel (App Store rule).
+- **App Store submission** (checked 2026-12-25): `Chatbot-ios/PrivacyInfo.xcprivacy` is the privacy manifest
+  (UserDefaults reason CA92.1, plus the data the API receives; keep it in step with the App Privacy answers in
+  `outputs/nexa-ai/02-metadata/apple-metadata.md`, which also holds the App Review notes). `ITSAppUsesNonExemptEncryption`
+  is `NO` (only HTTPS and request signing). Any new required-reason API (file dates, disk space, system uptime…) must be
+  added to the manifest, or App Store Connect refuses the upload.
 - Owner to do: create the 3 subscriptions in App Store Connect; test a purchase with a Sandbox account on a device.
 - Nothing is committed yet. Commit only when the owner asks.
 
@@ -94,7 +107,7 @@ A brand-new iPhone/iPad chatbot app, built from scratch in this project. It talk
 | Devices | iPhone and iPad (`TARGETED_DEVICE_FAMILY = 1,2`) |
 | Project format | Xcode 27 JSON project (`Chatbot-ios.xcodeproj/project.xcproj`, not `.pbxproj`) with a **synced folder**: any file put in `Chatbot-ios/` is compiled automatically |
 | Swift | Swift 5 language mode, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, approachable concurrency, `MemberImportVisibility` (import every module you use in each file) |
-| Strings | **Localize-Swift** (package `https://github.com/ALL-SPMS/Localize-Swift.git`, branch master, module `Localize_Swift`): every visible string is `"key".localized()` with the key in `Chatbot-ios/Localization/en.lproj/Localizable.strings`. English only for now; other languages are added later as `<code>.lproj` files (the picker finds them). No literal user-facing text in code. |
+| Strings | **Localize-Swift** (package `https://github.com/ALL-SPMS/Localize-Swift.git`, branch master, module `Localize_Swift`): every visible string is `"key".localized()` with the key in `Chatbot-ios/Localization/en.lproj/Localizable.strings`. English only for now; other languages are added later as `<code>.lproj` files (the picker finds them). No literal user-facing text in code. **13 languages** since 2026-12-25: en, ar, zh-Hans, zh-Hant, fr, de, ja, ko, ms, pt (Brazilian, serves Portugal too), ru, es, tr. Every new key goes into **all 13** `Localizable.strings` files (permission texts: `InfoPlist.strings`); check with `python3 Tools/check-localizations.py Chatbot-ios/Localization`. |
 | Building | Xcode 27.3 is in `/Applications`, but `xcode-select -p` points to CommandLineTools, so prefix commands: `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -project Chatbot-ios.xcodeproj -scheme Chatbot-ios -destination 'generic/platform=iOS Simulator' -derivedDataPath <a scratch folder> CODE_SIGNING_ALLOWED=NO build` |
 | Running in the Simulator | Build with local signing so the Keychain works: add `CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES` instead of `CODE_SIGNING_ALLOWED=NO`. Unsigned builds cannot use the Keychain: the API client then makes a new device key (a new anonymous device on the server) every launch, and the daily allowance is not saved. |
 
@@ -115,6 +128,9 @@ A brand-new iPhone/iPad chatbot app, built from scratch in this project. It talk
   Sizes scale with the iPad (`Responsive.fontScale` 1.2 → 1.36, `sizeScale` 1.25 → 1.42 from iPad mini to 13-inch);
   every font, frame, spacing and radius must go through `AppFont` / `Responsive.size` / the `AppSpacing` tokens, never a
   bare number, or it stays phone-sized on iPad.
+- **Right-to-left (Arabic):** `RootView` applies `.localized(with:)` (layout direction + locale of the app's own language)
+  to the app, sheets and covers. Use `chevron.forward` / `arrow.forward`, never `.right`/`.left`. A custom `Layout` must
+  never return or use an infinite size (an infinite width became a NaN position in RTL and crashed `CenteredFlowLayout`).
 - **Motion and feel:** `AppAnimation` tokens, `.entrance(...)`, `PressableStyle`, `HapticManager` (all respect
   Reduce Motion). Everything should animate. Rows in scroll views get `.scrollFade()` (soft fade/scale/blur at the
   edges); screen and content swaps use `.transition(.blurReplace)`; an answer being revealed uses `.fadingTail`.

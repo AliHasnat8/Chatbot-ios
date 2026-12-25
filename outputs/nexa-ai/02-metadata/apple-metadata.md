@@ -115,3 +115,39 @@ Subscription group name: `Nexa Premium`.
   changes need Allow; chats stay on the device; English only for now.
 - Add more languages later (the app already supports them): each locale gets its own 30 + 30 + 100 characters of
   keywords, the cheapest way to rank in more countries.
+
+## App Review notes (App Store Connect → App Review Information → Notes)
+
+```
+Nexa AI needs no account or sign-in.
+
+- Chat: type or speak any question. Free users get a few free messages; after that the app shows the
+  Premium screen. On devices with Apple Intelligence, free answers come from the on-device model.
+- Premium (weekly / monthly / yearly auto-renewing subscriptions) unlocks unlimited messages, image
+  creation and unlimited voice. Purchases work with a Sandbox account. "Restore purchases" is on the
+  Premium screen and in Settings.
+- Images (Premium): tap the wand in the message bar, or open "Images" from the side menu.
+- Calendar and reminders: say "Add lunch with Sam tomorrow at 1pm". Nothing changes until you tap Allow.
+- Attachments: "+" → Camera / Photos / Files. Only the text read from them is sent.
+- Before the first message or image is sent, the app asks for consent: it explains that messages go over an
+  encrypted connection to the Google Gemini API, are not stored on our server, and links the Privacy Policy.
+  It can be changed in Settings → Legal → AI & your data. Chats are stored only on the device.
+- Languages: English, Arabic, Chinese (Simplified and Traditional), French, German, Japanese, Korean, Malay,
+  Portuguese, Russian, Spanish, Turkish (Settings → Language, or the device language).
+
+Support: tirazshah@icloud.com
+```
+
+## App Privacy (App Store Connect → App Privacy). Keep in step with `Chatbot-ios/PrivacyInfo.xcprivacy`
+
+- Tracking: **No**. Third-party advertising or analytics: **none**.
+- Data collected (all **not linked** to the user's identity, **not used for tracking**, purpose **App Functionality**):
+
+  | Type | What it is |
+  |---|---|
+  | Identifiers → Device ID | the anonymous install id the server gives each install (no name, email or Apple ID) |
+  | Purchases → Purchase History | the App Store transaction, checked by the server to unlock Premium |
+  | User Content → Other User Content | message, attachment text and image-prompt text sent to be answered (not stored on the server) |
+  | Usage Data → Product Interaction | message and image counts per day (free limits, daily caps) |
+- Not collected: name, email, contacts, location, photos or files themselves (only the text read from them), audio
+  (speech is turned into text on the device), calendar data (stays on the device), browsing, health, crash logs.

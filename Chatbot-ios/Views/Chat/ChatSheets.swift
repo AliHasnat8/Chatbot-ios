@@ -132,7 +132,7 @@ struct ComposerActionsSheet: View {
                         .foregroundStyle(AppColor.textSecondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(AppFont.caption)
                     .foregroundStyle(AppColor.textTertiary)
             }

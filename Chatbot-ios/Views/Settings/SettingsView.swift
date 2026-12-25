@@ -115,6 +115,11 @@ struct SettingsView: View {
                     }
 
                     SettingsGroup(titleKey: "settings.section.legal", index: 6) {
+                        SettingsRow(symbol: "lock.shield", titleKey: "settings.ai_data",
+                                    value: (AIConsent.shared.isGranted ? "settings.ai_data.on" : "settings.ai_data.off").localized()) {
+                            AIConsent.shared.review()
+                        }
+                        SettingsDivider()
                         SettingsRow(symbol: "hand.raised", titleKey: "settings.privacy", isExternal: true) {
                             openURL(AppLinks.privacyPolicy)
                         }
@@ -343,7 +348,7 @@ struct SettingsRowLabel: View {
                     .font(AppFont.footnoteMedium)
                     .foregroundStyle(AppColor.textTertiary)
             } else if showsChevron {
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(AppFont.footnoteMedium)
                     .foregroundStyle(AppColor.textTertiary)
             }

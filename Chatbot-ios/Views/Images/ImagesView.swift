@@ -122,7 +122,7 @@ struct ImagesView: View {
                         .foregroundStyle(AppColor.textSecondary)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(AppFont.footnoteMedium)
                     .foregroundStyle(AppColor.textTertiary)
             }

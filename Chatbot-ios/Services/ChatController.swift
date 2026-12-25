@@ -116,9 +116,15 @@ final class ChatController {
 
     // MARK: - Navigation
 
+    /// A suggestion chip's text and the action it stands for. The on-device
+    /// `IntentParser` reads English only, so in other languages the chip's
+    /// translated text carries its action with it while it is sent unchanged.
+    @ObservationIgnored private var prefilledIntent: (text: String, intent: ActionIntent)?
+
     /// Opens an empty chat, optionally with text ready in the composer.
-    func startNewChat(prefill: String = "") {
+    func startNewChat(prefill: String = "", intent: ActionIntent? = nil) {
         speech.stop()
+        prefilledIntent = intent.map { (prefill, $0) }
         withAnimation(AppAnimation.transition) {
             activeConversationID = nil
             draft = prefill
@@ -187,6 +193,8 @@ final class ChatController {
             return
         }
         draft = ""
+        let chipIntent = prefilledIntent.flatMap { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) == text ? $0.intent : nil }
+        prefilledIntent = nil
         withAnimation(AppAnimation.snappy) { pendingAttachments.removeAll() }
         // Image mode: the text is the picture's description (Premium; never the chat AI).
         if let options = imageDraft, attachments.isEmpty {
@@ -197,7 +205,7 @@ final class ChatController {
         }
         // Requests Lumi can carry out on the phone (calendar, reminders, goals)
         // are handled here: no API call, no free message used.
-        if attachments.isEmpty, let intent = IntentParser.parse(text) {
+        if attachments.isEmpty, let intent = IntentParser.parse(text) ?? chipIntent {
             ai.report("📅 Handled on the phone (calendar / reminders / goals / images). No chat AI used.")
             Task { await handle(intent, saying: text) }
             return
@@ -741,6 +749,11 @@ struct ChatFailure {
 
     init(_ error: any Error) {
         switch error {
+        case is AIConsent.Declined:
+            code = "consent_declined"
+            text = "consent.error".localized()
+            needsPremium = false
+            plan = nil
         case is AIService.DailyLimitReached:
             code = "daily_limit_on_device"
             text = "error.daily_free_limit".localized()

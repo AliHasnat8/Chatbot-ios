@@ -1,0 +1,9 @@
+/* InfoPlist.strings (ru) - the app name and the texts iOS shows when Nexa asks for access. */
+
+"CFBundleDisplayName" = "Nexa AI";
+"NSCalendarsFullAccessUsageDescription" = "Nexa показывает ваше расписание, чтобы вы могли спланировать день, и добавляет события, которые вы одобрите.";
+"NSCameraUsageDescription" = "Nexa использует камеру, чтобы прочитать текст в документах и фото, которыми вы решили поделиться.";
+"NSMicrophoneUsageDescription" = "Nexa использует микрофон, чтобы вы могли говорить с ней и диктовать сообщения.";
+"NSPhotoLibraryAddUsageDescription" = "Nexa сохраняет созданные вами изображения в медиатеку, когда вы об этом просите.";
+"NSRemindersFullAccessUsageDescription" = "Nexa показывает ваши напоминания и добавляет те, о которых вы просите.";
+"NSSpeechRecognitionUsageDescription" = "Nexa превращает вашу речь в текст, чтобы вы могли говорить вместо того, чтобы печатать.";

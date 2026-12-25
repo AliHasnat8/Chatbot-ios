@@ -284,7 +284,7 @@ struct GoalRow: View {
                     }
                     .multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(AppFont.footnoteMedium)
                         .foregroundStyle(AppColor.textTertiary)
                         .padding(.top, 3)

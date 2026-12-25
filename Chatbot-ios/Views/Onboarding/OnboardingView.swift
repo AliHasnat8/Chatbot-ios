@@ -260,7 +260,7 @@ struct OnboardingView: View {
                         .symbolEffect(.bounce, value: ctaNudge)
                         .transition(.scale.combined(with: .opacity))
                 } else {
-                    Image(systemName: "arrow.right")
+                    Image(systemName: "arrow.forward")
                         .phaseAnimator(reduceMotion ? [0.0] : [0.0, 5.0]) { content, x in
                             content.offset(x: x)
                         } animation: { _ in .easeInOut(duration: 0.55) }
@@ -377,8 +377,10 @@ struct OnboardingView: View {
 
 // MARK: - Title
 
-/// A title whose words rise in one by one, unblurring; the last word wears the
-/// brand gradient.
+/// A title whose words rise in one by one, unblurring; the highlighted word (the
+/// one with "Premium" in it, else the last) wears the brand gradient. Right-to-left
+/// languages get the whole title as one text, so mixed Arabic and Latin words keep
+/// their reading order.
 struct WordReveal: View {
 
     let text: String
@@ -386,13 +388,52 @@ struct WordReveal: View {
     var highlightsLastWord = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var shown = false
 
     var body: some View {
         let words = text.split(separator: " ").map(String.init)
+        let highlighted = highlightsLastWord
+            ? (words.lastIndex { $0.localizedCaseInsensitiveContains("Premium") } ?? words.count - 1)
+            : nil
+        Group {
+            if layoutDirection == .rightToLeft {
+                rightToLeftTitle(words, highlighted: highlighted)
+            } else {
+                wordByWordTitle(words, highlighted: highlighted)
+            }
+        }
+        .onAppear { shown = true }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(text)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var highlightGradient: LinearGradient {
+        LinearGradient(colors: [AppColor.orbDeep, AppColor.premium], startPoint: .leading, endPoint: .trailing)
+    }
+
+    /// One `Text`, so the system orders Arabic and Latin runs correctly.
+    private func rightToLeftTitle(_ words: [String], highlighted: Int?) -> some View {
+        words.enumerated().reduce(Text(verbatim: "")) { title, item in
+            let space = item.offset == 0 ? Text(verbatim: "") : Text(verbatim: " ")
+            let word = item.offset == highlighted
+                ? Text(item.element).foregroundStyle(highlightGradient)
+                : Text(item.element).foregroundStyle(AppColor.textPrimary)
+            return title + space + word
+        }
+        .font(font)
+        .multilineTextAlignment(.center)
+        .opacity(shown ? 1 : 0)
+        .offset(y: shown || reduceMotion ? 0 : 20)
+        .blur(radius: shown || reduceMotion ? 0 : 8)
+        .animation(.spring(response: 0.55, dampingFraction: 0.72).delay(0.05), value: shown)
+    }
+
+    private func wordByWordTitle(_ words: [String], highlighted: Int?) -> some View {
         CenteredFlowLayout(spacing: Responsive.size(9), lineSpacing: 0) {
             ForEach(Array(words.enumerated()), id: \.offset) { index, word in
-                wordView(word, isLast: highlightsLastWord && index == words.count - 1)
+                wordView(word, isLast: index == highlighted)
                     .opacity(shown ? 1 : 0)
                     .offset(y: shown || reduceMotion ? 0 : 20)
                     .blur(radius: shown || reduceMotion ? 0 : 8)
@@ -403,19 +444,13 @@ struct WordReveal: View {
                     )
             }
         }
-        .onAppear { shown = true }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(text)
-        .accessibilityAddTraits(.isHeader)
     }
 
     @ViewBuilder
     private func wordView(_ word: String, isLast: Bool) -> some View {
         // fixedSize: a word is measured once and must never be squeezed into "Wh…".
         if isLast {
-            Text(word).font(font).fixedSize().foregroundStyle(
-                LinearGradient(colors: [AppColor.orbDeep, AppColor.premium], startPoint: .leading, endPoint: .trailing)
-            )
+            Text(word).font(font).fixedSize().foregroundStyle(highlightGradient)
         } else {
             Text(word).font(font).fixedSize().foregroundStyle(AppColor.textPrimary)
         }
@@ -432,13 +467,19 @@ struct CenteredFlowLayout: Layout {
         let rows = rows(for: subviews, width: proposal.width ?? .infinity)
         let width = rows.map(\.width).max() ?? 0
         let height = rows.map(\.height).reduce(0, +) + lineSpacing * CGFloat(max(rows.count - 1, 0))
-        return CGSize(width: proposal.width ?? width, height: height)
+        // Never report an infinite width: offered unlimited space, take what the words need
+        // (an infinite width became a NaN position in right-to-left layouts and crashed).
+        let proposed = proposal.width.flatMap { $0.isFinite ? $0 : nil }
+        return CGSize(width: proposed ?? width, height: height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var y = bounds.minY
-        for row in rows(for: subviews, width: bounds.width) {
-            var x = bounds.minX + (bounds.width - row.width) / 2
+        let rows = rows(for: subviews, width: bounds.width)
+        let available = bounds.width.isFinite ? bounds.width : (rows.map(\.width).max() ?? 0)
+        let originX = bounds.minX.isFinite ? bounds.minX : (bounds.maxX.isFinite ? bounds.maxX - available : 0)
+        var y = bounds.minY.isFinite ? bounds.minY : 0
+        for row in rows {
+            var x = originX + (available - row.width) / 2
             for index in row.indices {
                 let size = subviews[index].sizeThatFits(.unspecified)
                 subviews[index].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2), proposal: ProposedViewSize(size))

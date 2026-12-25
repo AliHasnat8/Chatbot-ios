@@ -71,6 +71,10 @@ final class ImageService {
             print("[Nexa AI] 🖼️ Image request needs Premium → paywall.")
             throw Failure.premiumRequired
         }
+        guard await AIConsent.shared.ensure() else {
+            print("[Nexa AI] 🖼️ Sending to the Gemini API is not allowed by the user → no image request.")
+            throw Failure.failed("consent.error.image".localized())
+        }
         let meta = GeneratedImage(prompt: cleaned, style: style, aspect: aspect)
         withAnimation(AppAnimation.bouncy) { inProgress.insert(meta, at: 0) }
         defer { withAnimation(AppAnimation.standard) { inProgress.removeAll { $0.id == meta.id } } }
