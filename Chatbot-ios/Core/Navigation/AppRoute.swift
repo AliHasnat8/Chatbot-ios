@@ -47,6 +47,8 @@ enum AppSheet: Hashable, Identifiable, Sendable {
     case addReminder(ReminderDraft)
     /// A created image, full screen.
     case imageViewer(id: UUID)
+    /// Report an answer or an image (App Review 1.2).
+    case report(ReportTarget)
 
     var id: Self { self }
 
@@ -54,13 +56,13 @@ enum AppSheet: Hashable, Identifiable, Sendable {
     var isFullScreen: Bool {
         switch self {
         case .paywall, .voiceMode, .imageViewer: true
-        case .goalEditor, .renameConversation, .composerActions, .addEvent, .addReminder: false
+        case .goalEditor, .renameConversation, .composerActions, .addEvent, .addReminder, .report: false
         }
     }
 
     var detents: Set<PresentationDetent> {
         switch self {
-        case .paywall, .voiceMode, .goalEditor, .addEvent, .imageViewer: [.large]
+        case .paywall, .voiceMode, .goalEditor, .addEvent, .imageViewer, .report: [.large]
         case .renameConversation: [.height(250)]
         case .composerActions: [.height(500), .large]
         case .addReminder: [.height(440), .large]
@@ -69,7 +71,7 @@ enum AppSheet: Hashable, Identifiable, Sendable {
 
     var showsDragIndicator: Bool {
         switch self {
-        case .renameConversation, .composerActions, .addReminder: true
+        case .renameConversation, .composerActions, .addReminder, .report: true
         case .paywall, .voiceMode, .goalEditor, .addEvent, .imageViewer: false
         }
     }

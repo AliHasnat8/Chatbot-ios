@@ -217,6 +217,9 @@ final class ChatController {
     /// returns Lumi's answer, or nil if it failed (the failure is shown in chat).
     @discardableResult
     func send(_ text: String, attachments: [(MessageAttachment, String)] = []) async -> String? {
+        if let verdict = ContentSafety.check(text, for: .chat) {
+            return blockRequest(text, attachments: attachments, verdict: verdict)
+        }
         var conversation = activeConversation ?? Conversation()
         let message = ChatMessage(
             role: .user,
@@ -233,6 +236,36 @@ final class ChatController {
         haptics.play(.messageSent)
         speech.stop()
         return await requestReply(to: message.id, in: conversation.id)
+    }
+
+    /// A request the app's content filter stopped (App Review 1.2): shown with Nexa's answer
+    /// that it can't help, nothing sent, and left out of the history.
+    private func blockRequest(_ text: String, attachments: [(MessageAttachment, String)], verdict: ContentSafety.Verdict) -> String {
+        ai.report("🛡️ Message blocked on the device (\(verdict.category.rawValue)). Nothing sent.")
+        SafetyStrikes.record()
+        var conversation = activeConversation ?? Conversation()
+        var message = ChatMessage(role: .user, text: text, attachments: attachments.map(\.0))
+        message.isSafetyBlocked = true
+        let replyText = "safety.blocked.chat".localized()
+        var reply = ChatMessage(role: .assistant, text: replyText)
+        reply.isSafetyBlocked = true
+        conversation.messages.append(contentsOf: [message, reply])
+        if !conversation.hasCustomTitle, conversation.title.isEmpty {
+            conversation.title = "chat.untitled".localized()
+        }
+        store.upsert(conversation)
+        withAnimation(AppAnimation.transition) { activeConversationID = conversation.id }
+        haptics.play(.warning)
+        setMood(.idle)
+        return replyText
+    }
+
+    /// Hides an answer the user reported (it stays out of the history too).
+    func markReported(_ messageID: UUID, in conversationID: UUID) {
+        store.update(conversationID, touch: false) { conversation in
+            guard let index = conversation.messages.firstIndex(where: { $0.id == messageID }) else { return }
+            conversation.messages[index].isReported = true
+        }
     }
 
     /// Sends a failed message again. It moves to the end of the chat first, so
@@ -256,7 +289,8 @@ final class ChatController {
     func regenerate(in conversationID: UUID) {
         guard !isPending(conversationID),
               var conversation = store.conversation(id: conversationID),
-              conversation.messages.last?.role == .assistant else { return }
+              conversation.messages.last?.role == .assistant,
+              conversation.messages.last?.isSafetyBlocked != true else { return }
         conversation.messages.removeLast()
         guard let userMessage = conversation.messages.last, userMessage.role == .user else { return }
         store.upsert(conversation)
@@ -300,7 +334,9 @@ final class ChatController {
         setMood(.happy, thenIdleAfter: 2)
 
         // Premium images start right away; the card shows the progress.
-        if action.kind == .createImage, action.state == .pending, account.isPremium {
+        // Free users too when the prompt breaks the content rules: the filter answers, not the paywall.
+        if action.kind == .createImage, action.state == .pending,
+           account.isPremium || ContentSafety.check(action.title, for: .image) != nil || SafetyStrikes.pausedUntil() != nil {
             createImage(for: answer.id, in: conversation.id, action: action)
         }
     }
@@ -335,6 +371,12 @@ final class ChatController {
                     $0.state = .failed
                     $0.failure = message
                 }
+                if ContentSafety.check(prompt, for: .image) != nil || SafetyStrikes.pausedUntil() != nil {
+                    store.update(conversationID, touch: false) { conversation in
+                        guard let index = conversation.messages.firstIndex(where: { $0.id == messageID }) else { return }
+                        conversation.messages[index].text = "action.create_image.blocked_reply".localized()
+                    }
+                }
                 setMood(.idle)
             }
         }
@@ -342,7 +384,8 @@ final class ChatController {
 
     /// "Try again" / "Create" on an image card.
     func retryImage(_ messageID: UUID, in conversationID: UUID) {
-        guard let action = action(of: messageID, in: conversationID) else { return }
+        guard let action = action(of: messageID, in: conversationID),
+              ContentSafety.check(action.title, for: .image) == nil else { return }
         guard account.isPremium else {
             router.present(.paywall)
             return
@@ -715,7 +758,8 @@ enum HistoryBuilder {
         while index < messages.count - 1 {
             let first = messages[index]
             let second = messages[index + 1]
-            if first.role == .user, first.status == .sent, second.role == .assistant, second.action == nil {
+            if first.role == .user, first.status == .sent, second.role == .assistant, second.action == nil,
+               first.isSafetyBlocked != true, second.isSafetyBlocked != true, second.isReported != true {
                 pairs.append((first, second))
                 index += 2
             } else {

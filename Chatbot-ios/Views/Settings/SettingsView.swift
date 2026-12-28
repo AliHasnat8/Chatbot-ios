@@ -138,6 +138,10 @@ struct SettingsView: View {
             }
             .scrollIndicators(.hidden)
             #if DEBUG
+            .onReceive(NotificationCenter.default.publisher(for: .lumiDemoStep)) { note in
+                guard note.object as? String == "settings.bottom" else { return }
+                withAnimation(.easeInOut(duration: 1.5)) { proxy.scrollTo("settings.bottom", anchor: .bottom) }
+            }
             .task {
                 // Debug builds: LUMI_SETTINGS_BOTTOM=1 scrolls to Support and Legal (screenshots).
                 guard ProcessInfo.processInfo.environment["LUMI_SETTINGS_BOTTOM"] != nil else { return }

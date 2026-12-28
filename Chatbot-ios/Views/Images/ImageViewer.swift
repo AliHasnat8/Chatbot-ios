@@ -68,6 +68,14 @@ struct ImageViewer: View {
                             router.open(.images)
                             NotificationCenter.default.post(name: .lumiImagePromptPrefill, object: meta.prompt)
                         }
+                        action(symbol: "flag", key: "report.action") {
+                            // A sheet can't open over this cover: close it first.
+                            router.dismissFullScreen()
+                            Task {
+                                try? await Task.sleep(for: .seconds(0.45))
+                                router.present(.report(.image(id: imageID)))
+                            }
+                        }
                         action(symbol: "trash", key: "common.delete", tint: AppColor.danger) {
                             router.dismissFullScreen()
                             store.delete(imageID)

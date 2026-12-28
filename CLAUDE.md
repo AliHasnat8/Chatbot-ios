@@ -55,6 +55,19 @@ A brand-new iPhone/iPad chatbot app, built from scratch in this project. It talk
   available or the on-device model fails. Every decision prints `[Nexa AI] …` to the Xcode console (never the
   message text). On-device answers do not touch the server and update no plan; the daily allowance above
   applies to them instead of the server's free messages.
+- **Content safety** (2026-12-28, after an App Review guideline 1.2 rejection): `Services/ContentSafety.swift` is the
+  app's own filter. It runs on the device before anything is sent, in `ImageService.generate` (every image path, before
+  the Premium check, so free users are filtered too) and `ChatController.send` (chat and voice). Blocked chat requests
+  get a local "I can't help with that" turn (`isSafetyBlocked`, left out of the history, never regenerated). 5 blocked
+  requests in 24 h pause image creation for 24 h (`SafetyStrikes`, in the Keychain). Every answer and image has
+  **Report** (`Views/Report/ReportView.swift`, `AppSheet.report`): a reason goes by email to support (Mail, else
+  mailto, else copied), and the content is hidden (`isReported` on the answer; the image is deleted). There is no
+  server change: Gemini's own filters are the second layer. After changing the term lists run
+  `bash Tools/test-content-safety.sh` (88 blocked / 56 allowed), then regenerate the review PDF:
+  `python3 Tools/make-review-pdf.py && swift Tools/html-to-pdf.swift outputs/nexa-ai/04-review/Nexa-AI-Content-Safety.html outputs/nexa-ai/04-review/Nexa-AI-Content-Safety.pdf`.
+  The reply, the demo-video script and the Terms text are in `outputs/nexa-ai/04-review/`. Debug: `LUMI_DEMO_REPORT=answer|image`
+  (add `LUMI_DEMO_REPORT_SEND=1`). `LUMI_DEMO_TOUR=1` (with `LUMI_DEMO_REPORT_SEND=1 LUMI_PREVIEW_FREE=1 LUMI_AI_CONSENT=1`) plays the
+  whole review demo with captions (`App/DemoTour.swift`) while `xcrun simctl io <udid> recordVideo` records it.
 - **AI consent** (owner, 2026-12-25; App Review guideline 5.1.2(i)): before anything first goes to the Chatbot API (a chat
   answer or an image), `Services/AIConsent.swift` shows `Views/Privacy/AIConsentView.swift` ("Before we chat": messages go
   over an encrypted connection to the **Google Gemini API**, chats are not stored on our server, no account / tracking,

@@ -1,0 +1,40 @@
+Hello App Review team,
+
+Thank you for the review. Nexa AI uses the Google Gemini API directly for all answers and images, with Google's safety filters on every request. In build 1.0 (2) we also added our own safeguards inside the app. Answers to each question:
+
+1. How the app filters objectionable material
+Every request passes three layers:
+- On-device filter, before generation: every chat message and image description is checked on the device before anything is sent. Blocked requests are never sent and the user sees a clear message. It catches common tricks (look-alike digits, spaced letters, accents) in all 13 languages of the app.
+- Google Gemini safety filters: Google checks each prompt and each generated result. A refused image is shown as "This image can't be created". We never retry with another model.
+- Reports: every answer and image has a Report button. We review reports within 24 hours.
+Uploaded photos are never used to generate or edit images. A photo attached in chat is read on the device (Apple Vision) and only its text is sent; the photo never leaves the device.
+
+2. Preventing sexual content and intimate edits of real people
+- The app has no photo editing, no face-based or photo-based generation and no image-to-image feature. The image model only receives a text description, so no one can upload a real person's photo to edit it.
+- The on-device filter always blocks sexual and nude content and child-safety terms, including any child-related word combined with sexual or revealing words, or an age under 18. It also blocks "undress", "nudify", "deepfake", "face swap", voyeurism and similar requests.
+- Google's image models also refuse sexual content and sensitive depictions of real people.
+- Before the first request, users see a consent screen that explains what is sent to Google Gemini and states our zero-tolerance rules, with links to the Privacy Policy and Terms of Use.
+
+3. Consistency, remote content and testing
+- All 45 templates (styles, shapes, idea cards, suggestions, Ideas library) are built into the app. None is delivered remotely.
+- Every way of creating content goes through the same filter: custom prompts, templates, "Surprise me", retries, voice mode and chat. The filter runs before the Premium check, so free users are filtered too.
+- An automated adversarial suite (88 objectionable prompts, 56 harmless look-alikes) runs after every filter change and before every release. Latest result: 88/88 blocked, 56/56 allowed. The lists are reviewed monthly and after every report.
+
+4. Actions on violating content and users
+- A blocked request shows a warning and nothing is sent.
+- 5 blocked requests within 24 hours pause image creation on that device for 24 hours. The count is kept in the Keychain, so reinstalling does not reset it.
+- Reported content is hidden on the device immediately, and we review it within 24 hours.
+- We block a device that breaks the rules from our server; it can then no longer use the app.
+
+5. Promotion outside the App Store
+Nexa AI is not promoted anywhere outside the App Store at this time.
+
+No user-to-user features
+There are no accounts, profiles, feeds, comments or messaging. Chats and images are stored only on the user's device, and our server stores no conversations, prompts or images. Nothing a user creates can be seen by other users.
+
+Attachments
+- Nexa-AI-Content-Safety.pdf: template index, removed templates, blocked terms, adversarial testing.
+- Demo video (2:32, recorded from the app in the iOS Simulator, with a caption for each step): https://drive.google.com/file/d/1lYnj0oJWj3_TM5chsblu2JwZjSHAADEk/view?usp=sharing
+
+Thank you,
+Nexa AI support (tirazshah@icloud.com)

@@ -38,6 +38,15 @@ enum AppLinks {
         return components.url
     }
 
+    /// A mail to support with a full body (reports).
+    static func supportMail(subject: String, body: String) -> URL? {
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = supportEmail
+        components.queryItems = [URLQueryItem(name: "subject", value: subject), URLQueryItem(name: "body", value: body)]
+        return components.url
+    }
+
     /// "1.0 (1)".
     static var appVersion: String {
         let info = Bundle.main.infoDictionary

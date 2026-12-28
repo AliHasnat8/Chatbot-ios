@@ -29,9 +29,11 @@ struct AIConsentView: View {
         Point(id: "gemini", symbol: "sparkles", tint: AppColor.chipBlue),
         Point(id: "storage", symbol: "externaldrive.badge.xmark", tint: AppColor.chipGreen),
         Point(id: "identity", symbol: "person.crop.circle.badge.checkmark", tint: AppColor.chipPurple),
+        Point(id: "rules", symbol: "hand.raised.fill", tint: AppColor.chipOrange),
     ]
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: AppSpacing.xl) {
                 header
@@ -44,16 +46,28 @@ struct AIConsentView: View {
                 .padding(AppSpacing.md)
                 .background(AppColor.surface, in: RoundedRectangle(cornerRadius: AppRadius.lg, style: .continuous))
 
-                Button {
-                    openURL(AppLinks.privacyPolicy)
-                } label: {
-                    Label("consent.policy".localized(), systemImage: "hand.raised")
-                        .font(AppFont.subheadlineMedium)
-                        .foregroundStyle(AppColor.textSecondary)
-                        .underline()
+                VStack(spacing: AppSpacing.xs) {
+                    Button {
+                        openURL(AppLinks.privacyPolicy)
+                    } label: {
+                        Label("consent.policy".localized(), systemImage: "lock.shield")
+                            .font(AppFont.subheadlineMedium)
+                            .foregroundStyle(AppColor.textSecondary)
+                            .underline()
+                    }
+                    Button {
+                        openURL(AppLinks.terms)
+                    } label: {
+                        Text("consent.terms".localized())
+                            .font(AppFont.footnote)
+                            .foregroundStyle(AppColor.textTertiary)
+                            .underline()
+                            .multilineTextAlignment(.center)
+                    }
                 }
                 .buttonStyle(PressableStyle(pressedScale: 0.97))
                 .entrance(.fade, delay: 0.35)
+                .id("consent.links")
             }
             .padding(.horizontal, AppSpacing.lg)
             .padding(.top, AppSpacing.xxl)
@@ -62,6 +76,13 @@ struct AIConsentView: View {
             .frame(maxWidth: .infinity)
         }
         .scrollBounceBehavior(.basedOnSize)
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: .lumiDemoStep)) { note in
+            guard note.object as? String == "consent.rules" else { return }
+            withAnimation(.easeInOut(duration: 1.5)) { proxy.scrollTo("consent.links", anchor: .bottom) }
+        }
+        #endif
+        }
         .safeAreaInset(edge: .bottom) { buttons }
         .background(AppColor.backgroundGrouped.ignoresSafeArea())
         .onDisappear(perform: onClose)

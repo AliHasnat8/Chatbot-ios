@@ -82,12 +82,23 @@ struct ImagesView: View {
                         }
 
                         gallery(proxy)
+                            .id("gallery")
                     }
                     .padding(.bottom, AppSpacing.xxl)
                     .responsiveContentWidth()
                 }
                 .scrollIndicators(.hidden)
                 .scrollDismissesKeyboard(.interactively)
+                #if DEBUG
+                .onReceive(NotificationCenter.default.publisher(for: .lumiDemoStep)) { note in
+                    switch note.object as? String {
+                    case "images.gallery": withAnimation(.easeInOut(duration: 1.2)) { proxy.scrollTo("gallery", anchor: .top) }
+                    case "images.top": withAnimation(.easeInOut(duration: 1)) { proxy.scrollTo("top", anchor: .top) }
+                    case "images.surprise": surprise()
+                    default: break
+                    }
+                }
+                #endif
             }
         }
         .animation(AppAnimation.bouncy, value: problem)
@@ -393,6 +404,9 @@ struct ImagesView: View {
         } label: {
             Label("images.again".localized(), systemImage: "arrow.triangle.2.circlepath")
         }
+        Button { router.present(.report(.image(id: item.id))) } label: {
+            Label("report.action".localized(), systemImage: "flag")
+        }
         Button(role: .destructive) {
             withAnimation(AppAnimation.bouncy) { store.delete(item.id) }
             toasts.show("toast.image_deleted", symbol: "trash.fill", style: .info)
@@ -446,11 +460,12 @@ struct ImagesView: View {
     }
 
     private func create() {
-        guard account.isPremium else {
+        let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        // The content filter runs for everyone (inside `generate`), before the Premium check.
+        guard account.isPremium || !text.isEmpty else {
             router.present(.paywall)
             return
         }
-        let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
             haptics.play(.rejected)
             focused = true

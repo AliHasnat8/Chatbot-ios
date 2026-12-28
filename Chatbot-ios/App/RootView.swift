@@ -73,6 +73,24 @@ struct RootView: View {
             services.settings.appearance.apply(animated: false)
             services.purchases.startListening()
             #if DEBUG
+            // LUMI_DEMO_TOUR=1: plays the App Review 1.2 demo by itself (record the simulator).
+            if ProcessInfo.processInfo.environment["LUMI_DEMO_TOUR"] != nil {
+                DemoTour.run(services: services, router: router)
+            }
+            // LUMI_DEMO_REPORT=answer|image: opens the report sheet for the latest answer or image
+            // (add LUMI_DEMO_REPORT_SEND=1 to pick a reason and send it).
+            if let kind = ProcessInfo.processInfo.environment["LUMI_DEMO_REPORT"] {
+                Task {
+                    try? await Task.sleep(for: .seconds(4))
+                    if kind == "image", let image = services.imageStore.images.first {
+                        router.present(.report(.image(id: image.id)))
+                    } else if let conversation = services.conversations.conversations.first,
+                              let answer = conversation.messages.last(where: { $0.role == .assistant }) {
+                        services.chat.open(conversation.id)
+                        router.present(.report(.answer(messageID: answer.id, conversationID: conversation.id)))
+                    }
+                }
+            }
             // LUMI_AI_CONSENT=1 / 0: answer the Gemini consent without the sheet (store screenshots, tests).
             if let consent = ProcessInfo.processInfo.environment["LUMI_AI_CONSENT"] {
                 AIConsent.shared.setForTesting(consent == "1")

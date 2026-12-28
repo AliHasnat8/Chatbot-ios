@@ -48,6 +48,7 @@ struct SheetDestinationView: View {
         case .composerActions: ComposerActionsSheet()
         case let .addEvent(draft): EventEditorSheet(draft: draft)
         case let .addReminder(draft): ReminderEditorView(draft: draft)
+        case let .report(target): ReportView(target: target)
         case let .imageViewer(id): ImageViewer(imageID: id)
         }
     }

@@ -238,9 +238,12 @@ struct ActionCardView: View {
                     .foregroundStyle(AppColor.success)
             case .failed, .declined:
                 VStack(alignment: .leading, spacing: AppSpacing.xs) {
-                    Label(action.failure ?? "action.error.generic".localized(), systemImage: "exclamationmark.circle.fill")
+                    Label(action.failure ?? "action.error.generic".localized(),
+                          systemImage: isBlockedImage ? "hand.raised.fill" : "exclamationmark.circle.fill")
                         .font(AppFont.footnote)
                         .foregroundStyle(AppColor.danger)
+                    // A prompt the content filter stops would only be stopped again.
+                    if !isBlockedImage {
                     Button { chat.retryImage(messageID, in: conversationID) } label: {
                         Label("chat.retry".localized(), systemImage: "arrow.clockwise")
                             .font(AppFont.footnoteMedium)
@@ -250,6 +253,7 @@ struct ActionCardView: View {
                             .background(AppColor.surfaceRaised, in: Capsule())
                     }
                     .buttonStyle(PressableStyle(pressedScale: 0.94))
+                    }
                 }
                 .transition(.opacity)
             }
@@ -399,6 +403,12 @@ struct ActionCardView: View {
         }
     }
 
+    /// An image request the app's content filter stops (or image creation is paused).
+    private var isBlockedImage: Bool {
+        action.kind == .createImage && action.state == .failed
+            && (ContentSafety.check(action.title, for: .image) != nil || SafetyStrikes.pausedUntil() != nil)
+    }
+
     private var headline: String {
         let key: String = switch action.kind {
         case .addEvent: "action.add_event.headline"
@@ -408,7 +418,8 @@ struct ActionCardView: View {
         case .addGoal: "action.add_goal.headline"
         case .agenda, .needsCalendarAccess: "connect.calendar"
         case .createImage:
-            if !account.isPremium { "action.create_image.headline_locked" }
+            if isBlockedImage { "action.create_image.headline_blocked" }
+            else if !account.isPremium { "action.create_image.headline_locked" }
             else if action.state == .pending, !chat.creatingImageMessageIDs.contains(messageID) { "action.create_image.headline_ready" }
             else { "action.create_image.headline" }
         }

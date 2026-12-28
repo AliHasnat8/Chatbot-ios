@@ -67,6 +67,21 @@ final class ImageService {
     func generate(prompt: String, style: ImageStyle = .auto, aspect: ImageAspect = .square) async throws -> GeneratedImage {
         let cleaned = String(prompt.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.maxPromptLength))
         guard !cleaned.isEmpty else { throw Failure.failed("images.error.empty".localized()) }
+        // App Review 1.2: the app's own filter runs before anything is sent (Gemini checks again).
+        if let until = SafetyStrikes.pausedUntil() {
+            print("[Nexa AI] 🛡️ Image creation paused after repeated blocked prompts.")
+            haptics.play(.error)
+            throw Failure.failed(String(format: "safety.paused".localized(), until.formatted(date: .abbreviated, time: .shortened)))
+        }
+        if let verdict = ContentSafety.check(cleaned, for: .image) {
+            let pause = SafetyStrikes.record()
+            print("[Nexa AI] 🛡️ Image prompt blocked on the device (\(verdict.category.rawValue)). Nothing sent.")
+            haptics.play(.error)
+            if let pause {
+                throw Failure.failed(String(format: "safety.paused".localized(), pause.formatted(date: .abbreviated, time: .shortened)))
+            }
+            throw Failure.failed("safety.blocked.image".localized())
+        }
         guard account.isPremium else {
             print("[Nexa AI] 🖼️ Image request needs Premium → paywall.")
             throw Failure.premiumRequired

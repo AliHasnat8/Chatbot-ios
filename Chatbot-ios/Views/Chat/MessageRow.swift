@@ -107,7 +107,20 @@ struct MessageRow: View {
 
     // MARK: - Lumi
 
+    @ViewBuilder
     private var assistantMessage: some View {
+        if message.isReported == true {
+            Label("report.hidden.answer".localized(), systemImage: "flag.fill")
+                .font(AppFont.subheadline)
+                .foregroundStyle(AppColor.textTertiary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .transition(.blurReplace)
+        } else {
+            answer
+        }
+    }
+
+    private var answer: some View {
         VStack(alignment: .leading, spacing: AppSpacing.sm) {
             MarkdownText(markdown: displayedText)
                 .textSelection(.enabled)
@@ -124,10 +137,14 @@ struct MessageRow: View {
                         .frame(maxWidth: Responsive.size(400), alignment: .leading)
                         .transition(.asymmetric(insertion: .scale(scale: 0.85, anchor: .topLeading).combined(with: .opacity), removal: .opacity))
                 }
-            } else if revealed == nil {
+            } else if revealed == nil, message.isSafetyBlocked != true {
                 actions
             }
         }
+    }
+
+    private func report() {
+        router.present(.report(.answer(messageID: message.id, conversationID: conversationID)))
     }
 
     private var actions: some View {
@@ -155,6 +172,8 @@ struct MessageRow: View {
                 }
                 .disabled(chat.isPending(conversationID))
             }
+
+            actionButton("flag", key: "report.action", index: 4) { report() }
 
             if mentionedDate != nil {
                 Button { addToCalendar() } label: {
@@ -193,6 +212,9 @@ struct MessageRow: View {
             router.present(.addReminder(ReminderDraft(title: suggestedTitle, due: mentionedDate)))
         } label: {
             Label("chat.remind_me".localized(), systemImage: "checklist")
+        }
+        if message.isSafetyBlocked != true {
+            Button { report() } label: { Label("report.action".localized(), systemImage: "flag") }
         }
         Divider()
         Button(role: .destructive) { chat.deleteMessage(message.id, in: conversationID) } label: {
@@ -365,6 +387,18 @@ struct ChatImageView: View {
         let width = Responsive.size(ratio < 1 ? 230 : 270)
         let shape = RoundedRectangle(cornerRadius: AppRadius.xl, style: .continuous)
 
+        if meta == nil {
+            Label("images.removed".localized(), systemImage: "photo.badge.exclamationmark")
+                .font(AppFont.subheadline)
+                .foregroundStyle(AppColor.textTertiary)
+        } else {
+            card(picture: picture, meta: meta, width: width, ratio: ratio, shape: shape)
+        }
+    }
+
+    @ViewBuilder
+    private func card(picture: UIImage?, meta: GeneratedImage?, width: CGFloat, ratio: CGFloat,
+                      shape: RoundedRectangle) -> some View {
         VStack(alignment: .leading, spacing: AppSpacing.xs) {
             Button { router.present(.imageViewer(id: imageID)) } label: {
                 ZStack {
@@ -409,6 +443,9 @@ struct ChatImageView: View {
                     iconButton("arrow.up.left.and.arrow.down.right", key: "images.open") {
                         router.present(.imageViewer(id: imageID))
                     }
+                    iconButton("flag", key: "report.action") {
+                        router.present(.report(.image(id: imageID)))
+                    }
                 }
                 .font(.system(size: Responsive.size(15), weight: .regular))
                 .foregroundStyle(AppColor.textSecondary)
@@ -435,6 +472,9 @@ struct ChatImageView: View {
                 Button { chat.startImageMode(prompt: meta.prompt, style: meta.style, aspect: meta.aspect) } label: {
                     Label("images.again".localized(), systemImage: "arrow.triangle.2.circlepath")
                 }
+            }
+            Button { router.present(.report(.image(id: imageID))) } label: {
+                Label("report.action".localized(), systemImage: "flag")
             }
         }
     }

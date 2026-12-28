@@ -71,6 +71,7 @@ struct IdeasView: View {
                 }
             }
 
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: AppSpacing.lg) {
                     header
@@ -106,6 +107,13 @@ struct IdeasView: View {
             }
             .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.immediately)
+            #if DEBUG
+            .onReceive(NotificationCenter.default.publisher(for: .lumiDemoStep)) { note in
+                guard note.object as? String == "ideas.end", let last = ideas.last else { return }
+                withAnimation(.easeInOut(duration: 5)) { proxy.scrollTo(last.id, anchor: .bottom) }
+            }
+            #endif
+            }
         }
         .animation(AppAnimation.snappy, value: query.isEmpty)
     }

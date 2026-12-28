@@ -44,6 +44,11 @@ nonisolated struct ChatMessage: Identifiable, Codable, Hashable, Sendable {
     var action: AssistantAction?
     /// An image Lumi created for this answer (in the image gallery).
     var imageID: UUID?
+    /// The user reported this answer: it is hidden on this device.
+    var isReported: Bool?
+    /// The app's content filter stopped this request (nothing was sent), or this is the answer
+    /// saying so. Left out of the history and never answered again.
+    var isSafetyBlocked: Bool?
 
     /// The text to send to the API, now or as history.
     var apiText: String { promptText ?? text }
@@ -77,6 +82,7 @@ nonisolated struct ChatMessage: Identifiable, Codable, Hashable, Sendable {
     // Older saved chats have no attachments: decode them with defaults.
     private enum CodingKeys: String, CodingKey {
         case id, role, text, createdAt, status, errorText, needsPremium, attachments, promptText, action, imageID
+        case isReported, isSafetyBlocked
     }
 
     init(from decoder: any Decoder) throws {
@@ -92,6 +98,8 @@ nonisolated struct ChatMessage: Identifiable, Codable, Hashable, Sendable {
         promptText = try container.decodeIfPresent(String.self, forKey: .promptText)
         action = try container.decodeIfPresent(AssistantAction.self, forKey: .action)
         imageID = try container.decodeIfPresent(UUID.self, forKey: .imageID)
+        isReported = try container.decodeIfPresent(Bool.self, forKey: .isReported)
+        isSafetyBlocked = try container.decodeIfPresent(Bool.self, forKey: .isSafetyBlocked)
     }
 }
 
